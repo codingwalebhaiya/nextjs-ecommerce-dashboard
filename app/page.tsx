@@ -1,19 +1,33 @@
-import { Button } from "@/components/ui/button"
+"use client"
 
-export default function Page() {
+//import { redirect } from "next/navigation";
+
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+const DashboardPage = () => {
+  const isLoggedIn = true; // later from auth
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <div className="flex h-screen items-center justify-center">
+
+      <div className="flex flex-col" >
+        <h1 className="text-2xl font-bold">
+          Welcome to Admin Dashboard
+        </h1>
+
+        {isLoggedIn ?
+          <Button  >
+            <Link href={"/dashboard"}  > Know your business</Link>
+          </Button> :
+          <Button>
+            <Link href={"/login"} >Login</Link>
+          </Button>
+        }
+
       </div>
     </div>
   )
 }
+
+export default DashboardPage;
